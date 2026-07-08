@@ -59,7 +59,7 @@ requests>=2.31.0
 ## 安装
 
 ```bash
-git clone <repo-url> video-clipper
+git clone https://github.com/doaneruby970-hub/video-clipper.git video-clipper
 cd video-clipper
 pip install -r 新闻自动剪辑/requirements.txt
 ```
