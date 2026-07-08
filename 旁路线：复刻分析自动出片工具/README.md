@@ -1,104 +1,101 @@
 # Universal Replica Analyzer (MVP)
 
-通用复刻分析器第一版，部署在 VPS 上，输入本地视频文件，输出：
+First-generation universal replica analyzer, originally deployed on a VPS. Takes a local video file as input and outputs:
 
-- 视频基础信息
-- 时间段拆解
-- 内容摘要
-- 看点/爆点分析
-- 复刻建议
-- JSON 报告
-- Markdown 报告
+- Basic video information
+- Timeline segmentation
+- Content summary
+- Highlights / viral points analysis
+- Replication recommendations
+- JSON report
+- Markdown report
 
-## 运行方式
+## Usage
 
 ```bash
 cd /root/universal-replica-analyzer
 python3 analyzer.py /path/to/video.mp4
 ```
 
-可选参数：
+Optional arguments:
 
 ```bash
-python3 analyzer.py /path/to/video.mp4 --outdir /root/some-report-dir --title "自定义标题"
+python3 analyzer.py /path/to/video.mp4 --outdir /root/some-report-dir --title "Custom Title"
 ```
 
-## 输出
+## Output
 
-默认会在：
+Default output path:
 
 ```
-/root/universal-replica-analyzer/runs/<视频名时间戳>/
+/root/universal-replica-analyzer/runs/<video_name_timestamp>/
 ```
 
-生成：
+Generated files:
 
 - `report.json`
 - `report.md`
 
-## 当前 MVP 能力
+## Current MVP Capabilities
 
-- 用 ffprobe 获取媒体信息
-- 按时长自动切分视频段落
-- 基于文件名、时长、画幅、路径做规则化内容判断
-- 输出“为什么好看”和“如何复刻”的结构化建议
-- 为以后接入抽帧、多模态识别、大模型分析预留结构
+- ffprobe media info extraction
+- Automatic timeline segmentation by duration
+- Rule-based content classification using filename, duration, aspect ratio, and path
+- Structured suggestions on "why it works" and "how to replicate it"
+- Architecture ready for future integration: frame extraction, multimodal recognition, LLM analysis
 
+## AI-Powered Auto Replication Entry Point
 
-## 新增：AI 全自动复刻入口
-
-一键命令：
-
-```bash
-cd /root/universal-replica-analyzer
-python3 auto_replicate.py "/path/to/video.mp4" --outdir /root/universal-replica-analyzer/runs/your-run --title "你的项目名"
-```
-
-产物除了 `report.json` / `report_llm.md` 外，还会额外生成：
-
-- `replica_package.json`：完整复刻包
-- `replica_package.md`：人类可读复刻方案
-- `storyboard.json`：分镜清单
-- `shorts_plan.json`：短视频拆条方案
-
-这个入口面向“输入一个视频 → 自动产出可执行复刻方案”。
-
-
-## 新增：双视频全自动复刻入口
+One-command:
 
 ```bash
 cd /root/universal-replica-analyzer
-python3 dual_replicate.py   --example-video "/path/to/example.mp4"   --material-video "/path/to/material.mp4"   --outdir /root/universal-replica-analyzer/runs/dual-run   --title "双视频复刻方案"
+python3 auto_replicate.py "/path/to/video.mp4" --outdir /root/universal-replica-analyzer/runs/your-run --title "Your Project Name"
 ```
 
-用途：
-- `example-video` = 参考爆款/例子视频
-- `material-video` = 你已经拍好的素材视频
+In addition to `report.json` / `report_llm.md`, the following artifacts are generated:
 
-产物：
-- `example_analysis/`：例子视频分析
-- `material_analysis/`：素材视频分析
+- `replica_package.json` — complete replication package
+- `replica_package.md` — human-readable replication plan
+- `storyboard.json` — shot list
+- `shorts_plan.json` — short-video segmentation plan
+
+This entry point is designed for: input a video → auto-produce an executable replication plan.
+
+## Dual-Video Auto Replication Entry Point
+
+```bash
+cd /root/universal-replica-analyzer
+python3 dual_replicate.py   --example-video "/path/to/example.mp4"   --material-video "/path/to/material.mp4"   --outdir /root/universal-replica-analyzer/runs/dual-run   --title "Dual Video Replication Plan"
+```
+
+Purpose:
+- `example-video` = reference viral / example video
+- `material-video` = your pre-shot raw footage
+
+Artifacts:
+- `example_analysis/` — example video analysis
+- `material_analysis/` — material video analysis
 - `dual_replica_package.json`
 - `dual_replica_package.md`
 
-这个入口面向“素材视频 + 素材例子视频 缺一不可”的复刻工作流。
+This entry point is designed for the workflow of "raw footage + example video — both are required."
 
-
-## 新增：自动出成片 MVP
+## Auto Render MVP
 
 ```bash
 cd /root/universal-replica-analyzer
-python3 dual_render.py   --dual-package /root/universal-replica-analyzer/runs/dual-bridge-vs-example/dual_replica_package.json   --material-video "/root/素材大全目录/乐高素材/Test Lv 1 To Lv 6  LEGO CAR On a Narrow CROSS Bridge ｜ FM Lego Technic [hywsePB1pQU].mp4"   --outdir /root/universal-replica-analyzer/runs/dual-bridge-render
+python3 dual_render.py   --dual-package /root/universal-replica-analyzer/runs/dual-bridge-vs-example/dual_replica_package.json   --material-video "/path/to/your/clips/folder/video.mp4"   --outdir /root/universal-replica-analyzer/runs/dual-bridge-render
 ```
 
-产物：
+Artifacts:
 - `auto_subtitles.srt`
 - `tts_espeak.wav`
 - `silent_compilation.mp4`
 - `*_auto_render.mp4`
 - `render_manifest.json`
 
-说明：
-- 这是“自动出成片”的第一版 MVP
-- 自动从双视频复刻包里取 `edit_timeline` / `voiceover_script_cn`
-- 自动抽取素材片段、拼接、配音、烧字幕、导出成片
+Notes:
+- This is the first MVP of "auto render to final video"
+- Automatically pulls `edit_timeline` / `voiceover_script_cn` from the dual replica package
+- Automatically extracts material clips, concatenates, dubs, burns subtitles, and exports the final video

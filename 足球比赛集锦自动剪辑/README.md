@@ -1,78 +1,67 @@
-# 足球比赛集锦自动剪辑
+# Auto Football Highlight Clipping
 
-这是从 VPS 迁移下来的“足球/比赛集锦自动剪辑主线”本机版，代码位置：
+Local Windows port of the football/sports highlight auto-clipping pipeline migrated from VPS.
 
-`.\足球比赛集锦自动剪辑`
+Only scripts and run structures were migrated. No videos, caches, reports, `.env`, or keys were included.
 
-这次只迁移脚本和运行结构，没有迁移视频、缓存、报告、`.env`、密钥。
+## What's Included
 
-## 包含内容
+- `football_highlight_maker_v2_1.py` — main script
+- `run_football_highlight.ps1` — single-video launcher
+- `run_football_highlight_batch.ps1` — batch launcher
+- `requirements.txt` — dependencies
 
-- `football_highlight_maker_v2_1.py` 主脚本
-- `run_football_highlight.ps1` 单视频入口
-- `run_football_highlight_batch.ps1` 批量入口
-- `requirements.txt` 依赖清单
+## Default Directories
 
-## 默认目录
-
-- 单条输出：`.\runs\single`
-- 批量输出：`.\runs\batch`
-- 缓存目录：`.\cache\v2_1`
+- Single output: `.\runs\single`
+- Batch output: `.\runs\batch`
+- Cache directory: `.\cache\v2_1`
 
 ## ffmpeg
 
-脚本会优先尝试：
-
-`.\ffmpeg\bin`
-
-也可以手动设置：
+The script tries `.\ffmpeg\bin` first. You can also set these environment variables:
 
 - `FOOTBALL_HIGHLIGHT_FFMPEG_DIR`
 - `FOOTBALL_HIGHLIGHT_FFMPEG_BIN`
 - `FOOTBALL_HIGHLIGHT_FFPROBE_BIN`
 
-## 依赖安装
+## Dependencies
 
 ```powershell
 python -m pip install -r ".\requirements.txt"
 ```
 
-## API key
+## API Key
 
-如果你要跑完整 AI 主线，可在同目录放 `.env`：
+For the full AI pipeline, place a `.env` file in the same directory:
 
 ```env
-YOUTUBE_SHORTS_OPENAI_API_KEY=你的key
+YOUTUBE_SHORTS_OPENAI_API_KEY=your_key
 YOUTUBE_SHORTS_OPENAI_BASE_URL=https://gpt-agent.cc/v1
 YOUTUBE_SHORTS_MODEL_NAME=kimi-k2.5
 ```
 
-如果没有 API key，这套脚本现在也能跑，会切到本地降级模式：
+Without an API key, the script degrades gracefully:
+- No AI visual frame scanning
+- No AI fine-grained scoring
+- Falls back to local volume/transition heuristics for highlight extraction
 
-- 不走 AI 画面扫描
-- 不走 AI 精排打分
-- 改用本地音量/转场启发式先出集锦
-
-## 单条运行
+## Single Run
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File ".\run_football_highlight.ps1" "D:\你的视频.mp4"
+powershell -ExecutionPolicy Bypass -File ".\run_football_highlight.ps1" "D:\your_video.mp4"
 ```
 
-## 批量运行
+## Batch Run
 
-默认扫描：
-
-`.\downloads`
-
-直接运行：
+Default scans MP4 files in `.\downloads`:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File ".\run_football_highlight_batch.ps1"
 ```
 
-也可以手动指定输入和输出目录：
+Or specify custom input and output directories:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File ".\run_football_highlight_batch.ps1" "D:\输入目录" "D:\输出目录"
+powershell -ExecutionPolicy Bypass -File ".\run_football_highlight_batch.ps1" "D:\input_dir" "D:\output_dir"
 ```
