@@ -1,0 +1,9 @@
+requests>=2.31.0
+faster-whisper==1.2.1
+ctranslate2==4.7.1
+onnxruntime==1.25.1
+av==17.0.1
+numpy==2.4.4
+huggingface-hub>=0.34.0
+tokenizers>=0.22.0
+tqdm>=4.67.0
